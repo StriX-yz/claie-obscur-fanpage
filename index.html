@@ -1,0 +1,262 @@
+<!--
+Clair-Obscur: Expedition 33 Fanpage
+Single-file static HTML (drop into a repo and publish with GitHub Pages / Netlify / Vercel)
+
+How to use:
+1. Save this file as index.html in a new GitHub repository (public).
+2. Replace placeholders below:
+   - INSTAGRAM_USERNAME -> your Instagram username (for follow link)
+   - INSTAGRAM_EMBED_URL -> URL of an Instagram post to embed (e.g. https://www.instagram.com/p/POSTID/). You can add multiple blocks.
+   - GISCUS_REPO -> "owner/repo" (e.g. octocat/my-blog). Create the repo first.
+   - GISCUS_REPO_ID -> optional (use if you have it).
+3. Enable GitHub Pages on the repo (Settings → Pages → branch: main, folder: / (root)).
+4. Optionally use Utterances or Disqus: see commented alternatives in the HTML.
+
+Notes:
+- This page includes a Giscus comments widget (GitHub Discussions). Visitors will need a GitHub account to comment.
+- Instagram embed blocks use Instagram's embed script. If embeds don't render, visit the Instagram post URL and click "Embed" to get the canonical embed snippet.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clair‑Obscur — Expedition 33 Community</title>
+  <meta name="description" content="A fan community for Expedition 33 — dark, cinematic, and focused on exploration. Comment via GitHub Discussions (Giscus)." />
+  <style>
+    /* Clair-obscur palette + modern layout */
+    :root{
+      --bg:#0b0c0d; /* deep black */
+      --paper:#101214; /* soft black */
+      --accent:#e7dfc6; /* warm parchment */
+      --muted:#9aa0a6; /* gray */
+      --glow:#ffd88a; /* highlight */
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,216,138,0.03), transparent),
+                  linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.25)),
+                  var(--bg);
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:48px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    .logo{
+      width:84px;height:84px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(255,216,138,0.08), rgba(255,255,255,0.02));
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 -6px 24px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      font-weight:700;color:var(--glow);
+      font-size:22px;letter-spacing:0.4px;
+    }
+    h1{font-size:28px;margin:0}
+    p.lead{color:var(--muted);margin:6px 0 0 0}
+
+    .grid{display:grid;grid-template-columns: 1fr 380px;gap:28px;align-items:start}
+
+    main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.22));
+      border-radius:var(--radius);padding:26px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+    }
+
+    .post{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.2));
+      border-radius:10px;padding:18px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.02);
+    }
+    .post h2{margin:0 0 8px 0}
+    .meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+    .hero-image{width:100%;height:360px;border-radius:10px;overflow:hidden;margin-bottom:12px;background:#0a0a0a;display:grid;place-items:center}
+    .hero-image img{width:100%;height:100%;object-fit:cover;filter:grayscale(8%) contrast(0.95) saturate(0.75)}
+    .excerpt{color:var(--accent);margin-bottom:12px}
+
+    aside{
+      position:relative;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.24));
+      border-radius:12px;padding:18px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .follow{display:flex;gap:12px;align-items:center}
+    .follow a{color:var(--glow);text-decoration:none;font-weight:600}
+    .small{font-size:13px;color:var(--muted)}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:90px;object-fit:cover;border-radius:8px}
+
+    /* Comments area placeholder sizing to make Giscus fit nicely */
+    .comments{margin-top:14px}
+
+    footer{color:var(--muted);font-size:13px;margin-top:22px;text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      aside{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">E33</div>
+      <div>
+        <h1>Clair‑Obscur — Expedition 33</h1>
+        <p class="lead">A quiet, cinematic fan community celebrating Expedition 33. Essays, photos, & conversations.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <!-- Example post — copy / repeat blocks as needed -->
+        <article class="post" id="post-1">
+          <div class="meta">April 28, 2013 • ISS Expedition 33</div>
+          <h2>Between Sun and Shadow</h2>
+          <div class="hero-image" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=60" alt="Earth from orbit — chiaroscuro tones">
+          </div>
+          <div class="excerpt">A reflection on low-sun photography taken during the Expedition 33 mission — where light reveals and hides in equal measure.</div>
+          <p style="color:var(--muted)">This is a sample post. Replace text and imagery with your own content. Use the Instagram embed blocks below to show actual mission photos or crew posts.</p>
+        </article>
+
+        <!-- Instagram embed area: replace INSTAGRAM_EMBED_URL with a real post URL -->
+        <article class="post" id="ig-embed">
+          <h2>From Instagram</h2>
+          <div class="small">Embedded Instagram post (replace the URL below with one or more of your posts)</div>
+
+          <!-- Example Instagram embed: change the href to the post you want to embed -->
+          <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="INSTAGRAM_EMBED_URL" style="background:#000;border-radius:12px;padding:12px;">
+            <a href="INSTAGRAM_EMBED_URL" target="_blank" rel="noopener noreferrer">View on Instagram</a>
+          </blockquote>
+          <script async defer src="https://www.instagram.com/embed.js"></script>
+
+        </article>
+
+        <!-- Comments section (Giscus) -->
+        <section class="post comments" id="comments">
+          <h2>Join the conversation</h2>
+          <div class="small" style="margin-bottom:10px">Commenting powered by Giscus (GitHub Discussions). Replace data-repo with your <code>owner/repo</code>.</div>
+
+          <!-- Giscus: replace data-repo and data-repo-id / data-category if needed -->
+          <div id="giscus-container">
+            <script src="https://giscus.app/client.js"
+              data-repo="GISCUS_REPO"
+              data-repo-id="GISCUS_REPO_ID"
+              data-category="General"
+              data-category-id=""
+              data-mapping="pathname"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="bottom"
+              data-theme="preferred_color_scheme"
+              data-lang="en"
+              crossorigin="anonymous"
+              async>
+            </script>
+            <noscript>Please enable JavaScript to view the comments powered by Giscus.</noscript>
+          </div>
+
+          <!-- Alternative: Use Utterances (GitHub Issues) instead of Giscus.
+             Uncomment and replace repo="owner/repo" to use Utterances.
+          <script src="https://utteranc.es/client.js"
+            repo="OWNER/REPO"
+            issue-term="pathname"
+            theme="github-dark"
+            crossorigin="anonymous"
+            async>
+          </script>
+          -->
+
+          <!-- Alternative: Disqus (if you prefer) — sign up for a shortname and paste your embed script here. Free tier includes ads. -->
+
+        </section>
+
+        <footer>Content licensed for fan use. This page is fan-made and not affiliated with any official space agency.</footer>
+      </main>
+
+      <aside>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div style="font-weight:700">Expedition 33 Community</div>
+              <div class="small">Quiet, observant, curious</div>
+            </div>
+            <div class="follow">
+              <!-- Replace INSTAGRAM_USERNAME -->
+              <a href="https://instagram.com/INSTAGRAM_USERNAME" target="_blank" rel="noopener noreferrer">Follow @INSTAGRAM_USERNAME</a>
+            </div>
+          </div>
+
+          <div class="small" style="margin-bottom:10px">Gallery</div>
+          <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=50" alt="thumbnail">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=50" alt="thumbnail">
+            <img src="https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?auto=format&fit=crop&w=800&q=50" alt="thumbnail">
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px">Community Links</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="small" href="#" style="color:var(--accent);text-decoration:none">Mission timeline</a>
+            <a class="small" href="#" style="color:var(--accent);text-decoration:none">Photographer's notes</a>
+            <a class="small" href="#comments" style="color:var(--accent);text-decoration:none">Join discussion</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700;margin-bottom:8px">Hosting & comments</div>
+          <div class="small">This site is made for free hosting (GitHub Pages / Netlify). Comments use Giscus (GitHub Discussions). See top of file for setup steps.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Small enhancement: lazyload images and add keyboard-friendly focus for comments
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('img').forEach(img=>{ if('loading' in HTMLImageElement.prototype) img.loading='lazy'; });
+
+      // Replace easy placeholders in page if user set window.EXP33_CONFIG externally
+      try{
+        if(window.EXP33_CONFIG){
+          const cfg = window.EXP33_CONFIG;
+          // Replace instagram username link
+          document.querySelectorAll('a[href*="INSTAGRAM_USERNAME"]').forEach(a=>{ a.href = `https://instagram.com/${cfg.instagramUsername || 'INSTAGRAM_USERNAME'}`; a.textContent = `Follow @${cfg.instagramUsername || 'INSTAGRAM_USERNAME'}` });
+          // Replace giscus repo if provided
+          if(cfg.giscusRepo){
+            const script = document.querySelector('#giscus-container script');
+            if(script){
+              script.setAttribute('data-repo', cfg.giscusRepo);
+              if(cfg.giscusRepoId) script.setAttribute('data-repo-id', cfg.giscusRepoId);
+            }
+          }
+        }
+      }catch(e){}
+    })
+  </script>
+</body>
+</html>
